@@ -4,22 +4,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
     <title>Document</title>
 </head>
 
 <body class="min-h-screen w-full md:flex">
-    <header class="w-full bg-[#8a2f0c] px-4 py-3 flex flex-row items-center justify-between gap-4 md:w-56 md:min-h-screen md:flex-col md:items-start md:justify-start">
-        <span class="font-extrabold text-2xl text-white">FloraDesk</span>
+    <header
+        class="font-[Manrope] w-full bg-[#123a27] px-4 py-3 flex flex-row items-center justify-between gap-4 md:w-56 md:min-h-screen md:flex-col md:items-start md:justify-start">
+        <span class="font-extrabold text-2xl text-white">⚘ FloraDesk</span>
         <ul class="flex flex-row items-center gap-2.5 text-[#123a27] md:w-full md:flex-col md:items-stretch">
-            <li class="bg-[#d9f0c4] px-4 py-2 rounded font-extrabold text-center">Dashboard</li>
-            <li class="bg-[#d9f0c4] px-4 py-2 rounded font-extrabold text-center">Produits</li>
+            <li class="bg-[#d9f0c4] px-4 py-2 rounded font-extrabold text-center"><a href="./index.html">Dashboard<a />
+            </li>
+            <li class="text-white px-4 py-2 rounded font-extrabold text-center"><a href="./products.html">Produits</a>
+            </li>
         </ul>
     </header>
 
-    <main class="flex-1 p-4">
-        <!-- محتوى الصفحة -->
+    <main class="bg-[#f3f6f1] flex-1 p-4 font-[Manrope]">
+        <div class="flex flex-col text-lg gap-1 py-4">
+            <h2 class="text-2xl font-extrabold"> Dashboard</h2>
+            <p class="text-gray-700 text-sm">Etat du stock et meteo de la pepiniere : </p>
+        </div>
+        <ul class="grid grid-cols-2 gap-4 md:grid-cols-4">
+            <li class="bg-white rounded-md flex flex-col justify-center py-8 px-3">
+                <span class="text-gray-900 text-xs">References</span>
+                <span class="font-extrabold text-3xl">8</span>
+            </li>
+            <li class="bg-white rounded-md flex flex-col justify-center py-8 px-3">
+                <span class="text-gray-900 text-xs">Limites en stock</span>
+                <span class="font-extrabold text-3xl">111</span>
+            </li>
+            <li class="bg-white rounded-md flex flex-col justify-center py-8 px-3">
+                <span class="text-gray-900 text-xs">Valeur du stock</span>
+                <span class="font-extrabold text-3xl">4272 DH</span>
+            </li>
+            <li class="bg-white rounded-md flex flex-col justify-center py-8 px-3">
+                <span class="text-gray-900 text-xs">Stock critique</span>
+                <span class="font-extrabold text-3xl">3</span>
+            </li>
+        </ul>
+        <div class="flex flex-col md:flex-row">
+            <div class="flex flex-col bg-[#1f5c3f] rounded-md w-full py-4 px-4 gap-4 mt-12">
+                <h2 class="text-white font-extrabold text-2xl"> Meteo de la pepiniere</h2>
+                <label class="text-1x4 text-white">Ville</label>
+                <div class="flex justify-between gap-2">
+                    <input class="border border-gray bg-white rounded-md w-[90%] px-12 py-5 text-2xl focus:outline-none" placeholder="Insert la ville">
+                    <button class="bg-[#d9f0c4] font-extrabold px-3 rounded-md">Actualiser</button>
+                </div>
+                <div>
+                    <span class="font-extrabold text-2xl text-yellow-200"> Tempurature : </span>
+                    <span class="font-extrabold text-2xl text-white">22 °C</span>
+                </div>
+                <div class="flex gap-3 text-white">
+                    <div class="w-full bg-[#123a27] flex flex-col rounded-md py-4 px-4">
+                        <span class="text-sm"> Vent</span>
+                        <span class="font-extrabold">14 km/h</span>
+                    </div>
+                    <div class="w-full bg-[#123a27] flex flex-col rounded-md py-4 px-4">
+                        <span class="text-sm">Precipitations</span>
+                        <span class="font-extrabold"> 0 mm</span>
+                    </div>
+                </div>
+                <span class="w-full bg-white rounded-md py-4 px-3"> <strong>Consiel</strong> : pas de plus, arrosez les
+                    plantes en fin de journee.</span>
+            </div>
+        </div>
+        
     </main>
+    
 </body>
 
 </html>
