@@ -24,9 +24,87 @@
         </ul>
     </header>
 
-    <main class="bg-[#f3f6f1] flex-1 p-4">
-        
+    <main class="w-full bg-[#f3f6f1] flex p-4 flex-col gap-4">
+        <h2 class="text-3xl font-extrabold"> Nos plantes</h2>
+        <form class="w-full bg-white rounded-md py-8 px-2">
+            <h2 class="font-bold text-lg py-4 px-3 md:text-2xl"> Ajouter / modifer une plante</h2>
+            <div class="flex flex-col gap-4 px-3 md:grid grid-cols-4">
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-bold md:text-lg"> Nom</label>
+                    <input class="text-sm border border-[#8ebdbf] rounded-md py-1 px-2 focus:outline-none md:py-2">
+                    <span class="text-red-500 text-xs hidden"> Error</span>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-bold md:text-lg"> Nom scientifique</label>
+                    <input class="text-sm border border-[#8ebdbf] rounded-md py-1 px-2 focus:outline-none md:py-2">
+                    <span class="text-red-500 text-xs hidden">Error</span>
+                </div>
+                <div class="flex flex-col gap-2 ">
+                    <label class="text-sm font-bold md:text-lg">Categorie</label>
+                    <select class="text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none md:py-3">
+                        <option selected disabled> Choioser la Categorie</option>
+                        <option value="">Plante d'intérieur</option>
+                        <option value="">Aromatique</option>
+                        <option value="">Arbre fruitier</option>
+                        <option>Succulente</option>
+                    </select>
+                    <span class="text-red-500 text-xs hidden"> Error</span>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-bold md:text-lg">Exposition</label>
+                    <select class="text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none md:py-3">
+                        <option selected disabled> Choioser l'Exposition</option>
+                        <option value="">Plein soleil</option>
+                        <option value="">Mi-ombre</option>
+                        <option value="">Ombre</option>
+                        <option>Lumière indirecte</option>
+                    </select>
+                    <span class="text-red-500 text-xs hidden"> Error</span>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-bold md:text-lg">Quantite</label>
+                    <input class="text-sm border border-[#8ebdbf] rounded-md py-1 px-2 focus:outline-none md:py-2">
+                    <span class="text-red-500 text-xs hidden"> Error</span>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-bold md:text-lg">Prix Unitaire (DH)</label>
+                    <input class="text-sm border border-[#8ebdbf] rounded-md py-1 px-2 focus:outline-none md:py-2">
+                    <span class="text-red-500 text-xs hidden"> Error</span>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-bold md:text-lg">Image URL (Optionel)</label>
+                    <input class="text-sm border border-[#8ebdbf] rounded-md py-1 px-2 focus:outline-none md:py-2">
+                    <span class="text-red-500 text-xs hidden"> Error</span>
+                </div>
+                <button class="w-full bg-[#123a27] py-2 rounded-md font-extrabold text-white md: mt-8 h-[50px] ">
+                    Enregistre</button>
+            </div>
+        </form>
+        <div class="flex px-4 py-8 gap-4">
+            <input
+                class="bg-white w-full text-sm border border-[#8ebdbf] rounded-md py-1 px-2 focus:outline-none md:py-2">
+            <select
+                class="w-full bg-white text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none md:py-3">
+                <option selected disabled> Choioser l'Exposition</option>
+                <option value="">Plein soleil</option>
+                <option value="">Mi-ombre</option>
+                <option value="">Ombre</option>
+                <option>Lumière indirecte</option>
+            </select>
+            <select
+                class="w-full bg-white text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none md:py-3">
+                <option selected disabled> Filter Par : </option>
+                <option value="">Nom (A-Z) </option>
+                <option value="">Nom (Z-A)</option>
+                <option value="">Prix croissant</option>
+                <option>Prix décroissant</option>
+                <option>Quantité en stock</option>
+            </select>
+        </div>
+        <ul id="list" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 px-[200px]">
+        </ul>
     </main>
 </body>
+<script src="./js/products.js" type="module"></script>
 
 </html>
