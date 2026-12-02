@@ -1,16 +1,16 @@
 import { GetData } from "./api.js";
 const url = './data/plants.json'
 const plants = await GetData(url)
-import { createLi , EditForm } from "./ui.js";
-const products = await GetData(url)
+import { createLi, EditForm } from "./ui.js";
 const body = document.querySelector('body')
 const form = document.getElementById('ajoute-form')
 const ul = document.getElementById('list')
-
-
+const nameFilter = document.getElementById('name-filter')
+const expositionFilter = document.getElementById('exposition-filter')
+const otherFilters = document.getElementById('filter')
 
 // show produits
-products.forEach(element => {
+plants.forEach(element => {
     createLi(element, ul)
 });
 
@@ -69,7 +69,7 @@ form.addEventListener('submit', (e) => {
 
     if (isClean) {
         const produit = {
-            id: `plt-${products.length + 1}`,
+            id: `plt-${plants.length + 1}`,
             name: name,
             scientificName: scientName,
             category: category,
@@ -80,7 +80,7 @@ form.addEventListener('submit', (e) => {
             image: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=600&q=80"
         };
 
-        products.push(produit);
+        plants.push(produit);
         createLi(produit, ul);
 
         form.reset();
@@ -101,15 +101,95 @@ ul.addEventListener('click', (e) => {
         plants.splice(plantIndex, 1)
         currentList.remove()
     }
-    else if(button.getAttribute('for')== 'modifier'){
+    else if (button.getAttribute('for') == 'modifier') {
         console.log(plants[plantIndex])
+        
         const formEdit = EditForm(plants[plantIndex])
         body.appendChild(formEdit)
-        
+        formEdit.addEventListener('click', (e) => {
+            e.preventDefault()
+            const button = e.target.closest('button')
+            if (!button) return
+            if (button.getAttribute('id') == "annuleButton") {
+                formEdit.remove()
+            }
+            else if (button.getAttribute('id') == "modifierButton") {
+                const name = document.getElementById('edit-nom').value.trim()
+                const scienName = document.getElementById('edit-nom-sc').value.trim()
+                const categor = document.getElementById('edit-category').value
+                const expos = document.getElementById('edit-exposition').value
+                const arros = document.getElementById('edit-arrosage').value
+                const quantit = document.getElementById('edit-quantity').value.trim()
+                const pricee = document.getElementById('edit-prix').value.trim()
+
+                let isClean = true
+
+                if (!/^[a-zA-ZÀ-ÿ\s]{3,}$/.test(name)) {
+                    document.getElementById('edit-nom-error').textContent = "S'il te plaît, donne un nom valide (min 3 lettres).";
+                    document.getElementById('edit-nom-error').classList.remove('hidden');
+                    isClean = false;
+                } else {
+                    document.getElementById('edit-nom-error').classList.add('hidden');
+                }
+
+
+                if (!/^[a-zA-ZÀ-ÿ\s]{3,}$/.test(scienName)) {
+                    document.getElementById('edit-nom-sc-error').textContent = "S'il te plaît, donne un nom scientifique valide.";
+                    document.getElementById('edit-nom-sc-error').classList.remove('hidden');
+                    isClean = false;
+                } else {
+                    document.getElementById('edit-nom-sc-error').classList.add('hidden');
+                }
+
+
+                if (!/^[0-9]+$/.test(quantit) || Number(quantit) <= 0) {
+                    document.getElementById('edit-quantity-error').textContent = "La quantité doit être un nombre entier positif (supérieur à 0).";
+                    document.getElementById('edit-quantity-error').classList.remove('hidden');
+                    isClean = false;
+                } else {
+                    document.getElementById('edit-quantity-error').classList.add('hidden');
+                }
+
+                if (!/^[0-9]+(\.[0-9]{1,2})?$/.test(pricee) || Number(pricee) <= 0) {
+                    document.getElementById('edit-prix-error').textContent = "Le prix doit être un nombre positif valide.";
+                    document.getElementById('edit-prix-error').classList.remove('hidden');
+                    isClean = false;
+                } else {
+                    document.getElementById('edit-prix-error').classList.add('hidden');
+                }
+
+
+                if (isClean) {
+                    plants[plantIndex].name = name
+                    plants[plantIndex].scientificName = scienName
+                    plants[plantIndex].category = categor
+                    plants[plantIndex].exposition = expos
+                    plants[plantIndex].watering = arros
+                    plants[plantIndex].quantity = quantit
+                    plants[plantIndex].price = pricee
+                    ul.innerHTML = ``
+                    plants.forEach(element => {
+                        createLi(element, ul)
+                    });
+                    formEdit.remove()
+                }
+            }
+        })
+
     }
-    formEdit.addEventListener('click',(e)=>{
-        e.preventDefault()
-        const button = e.target.closest('button')
-        console.log(button)
+
+})
+
+
+// charachters filter
+
+nameFilter.addEventListener('input',(e)=>{
+    ul.innerHTML = ``
+    plants.forEach(plant => {
+        if(plant.name.includes(nameFilter.value.trim())){
+            createLi(plant,ul)
+        }
     })
 })
+
+

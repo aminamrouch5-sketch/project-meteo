@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
     <meta charset="UTF-8">
@@ -94,9 +94,9 @@
             </div>
         </form>
         <div class="flex px-4 py-8 gap-4">
-            <input
+            <input id="name-filter"
                 class="bg-white w-full text-sm border border-[#8ebdbf] rounded-md py-1 px-2 focus:outline-none md:py-2">
-            <select
+            <select id="exposition-filter"
                 class="w-full bg-white text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none md:py-3">
                 <option selected disabled> Choioser l'Exposition</option>
                 <option value="">Plein soleil</option>
@@ -104,7 +104,7 @@
                 <option value="">Ombre</option>
                 <option>Lumière indirecte</option>
             </select>
-            <select
+            <select id="filter"
                 class="w-full bg-white text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none md:py-3">
                 <option selected disabled> Filter Par : </option>
                 <option value="">Nom (A-Z) </option>
@@ -114,7 +114,7 @@
                 <option>Quantité en stock</option>
             </select>
         </div>
-        <ul id="list" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 px-[200px]">
+        <ul id="list" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         </ul>
     </main>
 </body>

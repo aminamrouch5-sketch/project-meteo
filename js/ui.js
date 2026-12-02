@@ -1,8 +1,9 @@
 function createLi(element, ul) {
     let li = document.createElement('li')
+    li.dataset.id = element.id
 
-    li.className = 'w-[300px] bg-white rounded-xl shadow border border-gray-200 overflow-hidden'
-    li.innerHTML = `<li class="w-[300px] bg-white rounded-xl shadow border border-gray-200 overflow-hidden" data-id="${element.id}">
+    li.className = 'h-]500px] bg-white rounded-xl shadow border border-gray-200 overflow-hidden'
+    li.innerHTML = `
                 <img src="${element.image}"
                      class="h-[100px] w-full object-cover bg-[#d9f0c4]">
                 <div class="p-4">
@@ -44,19 +45,19 @@ function EditForm(element) {
 
     <div class="flex flex-col gap-1">
       <label class="text-sm font-bold">Nom</label>
-      <input  value="${element.name}" class="text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none">
-      <span class="text-red-500 text-xs hidden">Error</span>
+      <input id="edit-nom" value="${element.name}" class="text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none">
+      <span id="edit-nom-error" class="text-red-500 text-xs hidden">Error</span>
     </div>
 
     <div class="flex flex-col gap-1">
       <label class="text-sm font-bold">Nom scientifique</label>
-      <input value="${element.scientificName}" class="text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none" >
-      <span class="text-red-500 text-xs hidden">Error</span>
+      <input id="edit-nom-sc" value="${element.scientificName}" class="text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none" >
+      <span id="edit-nom-sc-error" class="text-red-500 text-xs hidden">Error</span>
     </div>
 
     <div class="flex flex-col gap-1">
       <label class="text-sm font-bold">Catégorie</label>
-      <select class="text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none">
+      <select id="edit-category" class="text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none">
         <option value="" disabled selected>Choisir la catégorie</option>
         <option>Plante d'intérieur</option>
         <option>Aromatique</option>
@@ -64,55 +65,55 @@ function EditForm(element) {
         <option>Succulente</option>
         <option>Plante ornementale</option>
       </select>
-      <span class="text-red-500 text-xs hidden">Error</span>
+      <span id="edit-category-error" class="text-red-500 text-xs hidden">Error</span>
     </div>
 
     <div class="flex flex-col gap-1">
       <label class="text-sm font-bold">Exposition</label>
-      <select class="text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none">
+      <select id="edit-exposition" class="text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none">
         <option value="" disabled selected>Choisir l'exposition</option>
         <option>Plein soleil</option>
         <option>Mi-ombre</option>
         <option>Ombre</option>
         <option>Lumière indirecte</option>
       </select>
-      <span class="text-red-500 text-xs hidden">Error</span>
+      <span id="edit-exposition-error" class="text-red-500 text-xs hidden">Error</span>
     </div>
 
     <div class="flex flex-col gap-1">
       <label class="text-sm font-bold">Arrosage</label>
-      <select value="" class="text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none">
+      <select id="edit-arrosage" value="" class="text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none">
         <option value="" disabled selected>Choisir l'arrosage</option>
         <option>Faible</option>
         <option>Modéré</option>
         <option>Fréquent</option>
       </select>
-      <span class="text-red-500 text-xs hidden">Error</span>
+      <span id="edit-arrosage-error" class="text-red-500 text-xs hidden">Error</span>
     </div>
 
     <div class="flex flex-col gap-1">
       <label class="text-sm font-bold">Quantité</label>
-      <input value="${element.quantity}" class="text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none">
-      <span class="text-red-500 text-xs hidden">Error</span>
+      <input id="edit-quantity" value="${element.quantity}" class="text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none">
+      <span id="edit-quantity-error" class="text-red-500 text-xs hidden">Error</span>
     </div>
 
     <div class="flex flex-col gap-1">
       <label class="text-sm font-bold">Prix unitaire (DH)</label>
-      <input value="${element.price}" class="text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none">
-      <span class="text-red-500 text-xs hidden">Error</span>
+      <input id="edit-prix" value="${element.price}" class="text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none">
+      <span id="edit-prix-error" class="text-red-500 text-xs hidden">Error</span>
     </div>
 
     <div class="flex flex-col gap-1">
       <label class="text-sm font-bold">URL image (optionnelle)</label>
-      <input class="text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none">
-      <span class="text-red-500 text-xs hidden">Error</span>
+      <input id="edit-image" class="text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none">
+      <span id="edit-image-error" class="text-red-500 text-xs hidden">Error</span>
     </div>
 
   </div>
 
   <div class="flex gap-3 mt-6">
-    <button class="flex-1 border border-gray-300 py-2 rounded-md font-bold">Annuler</button>
-    <button class="flex-1 bg-[#123a27] text-white py-2 rounded-md font-extrabold">Enregistrer</button>
+    <button id="annuleButton" class="flex-1 border border-gray-300 py-2 rounded-md font-bold">Annuler</button>
+    <button id="modifierButton" class="flex-1 bg-[#123a27] text-white py-2 rounded-md font-extrabold">Enregistrer</button>
   </div>
 `
 return editForm
