@@ -117,6 +117,17 @@
         <ul id="list" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         </ul>
     </main>
+    <dialog id="deleteDialog" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-sm rounded-xl p-6 shadow-2xl text-center backdrop:bg-black/50">
+
+  <h2 class="font-bold text-lg mb-2">Supprimer la plante</h2>
+  <p class="text-gray-500 text-sm mb-6">Êtes-vous sûr de vouloir supprimer cette plante ?</p>
+
+  <form method="dialog" class="flex gap-3">
+    <button id="annulerDel" class="flex-1 border border-gray-300 py-2 rounded-md font-bold">Annuler</button>
+    <button id="supprimerDel" class="flex-1 bg-red-500 text-white py-2 rounded-md font-bold">Supprimer</button>
+  </form>
+
+</dialog>
 </body>
 <script src="./js/products.js" type="module"></script>
 

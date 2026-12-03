@@ -1,6 +1,6 @@
 import { GetData } from "./api.js";
 const url = './data/plants.json'
-const plants =  JSON.parse(localStorage.getItem("plants")) || await GetData(url)
+const plants = JSON.parse(localStorage.getItem("plants")) || await GetData(url)
 import { createLi, EditForm } from "./ui.js";
 const body = document.querySelector('body')
 const form = document.getElementById('ajoute-form')
@@ -8,6 +8,7 @@ const ul = document.getElementById('list')
 const nameFilter = document.getElementById('name-filter')
 const expositionFilter = document.getElementById('exposition-filter')
 const otherFilters = document.getElementById('filter')
+const deleteDialog = document.getElementById('deleteDialog')
 let sortedProducts = plants
 var isOpend = false
 // show produits
@@ -83,7 +84,7 @@ form.addEventListener('submit', (e) => {
 
         plants.push(produit);
         createLi(produit, ul);
-        localStorage.setItem("plants",JSON.stringify(plants))
+        localStorage.setItem("plants", JSON.stringify(plants))
         form.reset();
     }
 });
@@ -99,13 +100,26 @@ ul.addEventListener('click', (e) => {
     const plantIndex = plants.findIndex(plant => plant.id == currentList.dataset.id)
     console.log(plantIndex)
     if (button.getAttribute('for') == 'suppremier') {
-        plants.splice(plantIndex, 1)
-        currentList.remove()
-        localStorage.setItem("plants",JSON.stringify(plants))
+        deleteDialog.showModal()
+        deleteDialog.addEventListener('click', (e) => {
+            e.preventDefault()
+            const butt = e.target.closest('button')
+            if (!butt) return
+            if (butt.getAttribute('id') == "annulerDel") {
+                deleteDialog.close()
+            }
+            else if (butt.getAttribute('id') == "supprimerDel") {
+                plants.splice(plantIndex, 1)
+                currentList.remove()
+                localStorage.setItem("plants", JSON.stringify(plants))
+                deleteDialog.close()
+            }
+        })
+
     }
     else if (button.getAttribute('for') == 'modifier') {
         console.log(plants[plantIndex])
-        if(isOpend) return
+        if (isOpend) return
         const formEdit = EditForm(plants[plantIndex])
         body.appendChild(formEdit)
         isOpend = true
@@ -114,9 +128,10 @@ ul.addEventListener('click', (e) => {
             const button = e.target.closest('button')
             if (!button) return
             if (button.getAttribute('id') == "annuleButton") {
+
                 formEdit.remove()
                 isOpend = false
-                
+
             }
             else if (button.getAttribute('id') == "modifierButton") {
                 const name = document.getElementById('edit-nom').value.trim()
@@ -178,7 +193,7 @@ ul.addEventListener('click', (e) => {
                         createLi(element, ul)
                     });
                     formEdit.remove()
-                    localStorage.setItem("plants",JSON.stringify(plants))
+                    localStorage.setItem("plants", JSON.stringify(plants))
                 }
             }
         })
