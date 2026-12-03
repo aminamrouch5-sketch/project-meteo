@@ -15,7 +15,7 @@ async function GetData(url) {
 
 
 async function getgeoCode(city) {
-    const weatherURL = `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&language=fr&countryCode=MA`
+    const weatherURL = `https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&language=fr`
     try {
         const response = await fetch(weatherURL)
         if (!response.ok) {

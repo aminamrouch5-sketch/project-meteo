@@ -52,7 +52,9 @@
                 <h2 class="text-white font-extrabold text-2xl"> Meteo de la pepiniere</h2>
                 <label class="text-1x4 text-white">Ville</label>
                 <div class="flex justify-between gap-2">
-                    <input id="weatherInput" class="border border-gray bg-white rounded-md w-[90%] px-12 py-5 text-2xl focus:outline-none" placeholder="Insert la ville">
+                    <input id="weatherInput"
+                        class="border border-gray bg-white rounded-md w-[90%] px-12 py-5 text-2xl focus:outline-none"
+                        placeholder="Insert la ville">
                     <button id="weatherBtn" class="bg-[#d9f0c4] font-extrabold px-3 rounded-md">Search</button>
                 </div>
                 <div>
@@ -69,12 +71,16 @@
                         <span id="Prec" class="font-extrabold"> 0 mm</span>
                     </div>
                 </div>
-                <span id="consiel" class="w-full bg-white rounded-md py-4 px-3"> <strong>Consiel</strong> : pas de plus, arrosez les
+                <span id="consiel" class="w-full bg-white rounded-md py-4 px-3"> <strong>Consiel</strong> : pas de plus,
+                    arrosez les
                     plantes en fin de journee.</span>
             </div>
         </div>
-        <p id="weather-error" class="w-full text-center text-gray-500 text-lg font-bold py-10 hidden "> Unspected Error </span>
-        
+        <p id="weather-error" role="alert"
+            class="hidden w-full text-center text-red-600 bg-gray-200 rounded-md py-4 px-3 text-sm font-bold mt-4">
+            Impossible de charger la météo. ou invalid ville inserted
+        </p>
+
     </main>
 
     <script src="./js/dashboard.js" type="module"></script>

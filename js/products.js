@@ -1,6 +1,6 @@
 import { GetData } from "./api.js";
 const url = './data/plants.json'
-const plants = await GetData(url)
+const plants =  JSON.parse(localStorage.getItem("plants")) || await GetData(url)
 import { createLi, EditForm } from "./ui.js";
 const body = document.querySelector('body')
 const form = document.getElementById('ajoute-form')
@@ -9,6 +9,7 @@ const nameFilter = document.getElementById('name-filter')
 const expositionFilter = document.getElementById('exposition-filter')
 const otherFilters = document.getElementById('filter')
 let sortedProducts = plants
+var isOpend = false
 // show produits
 plants.forEach(element => {
     createLi(element, ul)
@@ -82,7 +83,7 @@ form.addEventListener('submit', (e) => {
 
         plants.push(produit);
         createLi(produit, ul);
-
+        localStorage.setItem("plants",JSON.stringify(plants))
         form.reset();
     }
 });
@@ -100,18 +101,22 @@ ul.addEventListener('click', (e) => {
     if (button.getAttribute('for') == 'suppremier') {
         plants.splice(plantIndex, 1)
         currentList.remove()
+        localStorage.setItem("plants",JSON.stringify(plants))
     }
     else if (button.getAttribute('for') == 'modifier') {
         console.log(plants[plantIndex])
-
+        if(isOpend) return
         const formEdit = EditForm(plants[plantIndex])
         body.appendChild(formEdit)
+        isOpend = true
         formEdit.addEventListener('click', (e) => {
             e.preventDefault()
             const button = e.target.closest('button')
             if (!button) return
             if (button.getAttribute('id') == "annuleButton") {
                 formEdit.remove()
+                isOpend = false
+                
             }
             else if (button.getAttribute('id') == "modifierButton") {
                 const name = document.getElementById('edit-nom').value.trim()
@@ -160,6 +165,7 @@ ul.addEventListener('click', (e) => {
 
 
                 if (isClean) {
+                    isOpend = false
                     plants[plantIndex].name = name
                     plants[plantIndex].scientificName = scienName
                     plants[plantIndex].category = categor
@@ -172,6 +178,7 @@ ul.addEventListener('click', (e) => {
                         createLi(element, ul)
                     });
                     formEdit.remove()
+                    localStorage.setItem("plants",JSON.stringify(plants))
                 }
             }
         })
