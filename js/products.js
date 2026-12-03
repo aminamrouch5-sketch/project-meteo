@@ -8,7 +8,7 @@ const ul = document.getElementById('list')
 const nameFilter = document.getElementById('name-filter')
 const expositionFilter = document.getElementById('exposition-filter')
 const otherFilters = document.getElementById('filter')
-
+let sortedProducts = plants
 // show produits
 plants.forEach(element => {
     createLi(element, ul)
@@ -103,7 +103,7 @@ ul.addEventListener('click', (e) => {
     }
     else if (button.getAttribute('for') == 'modifier') {
         console.log(plants[plantIndex])
-        
+
         const formEdit = EditForm(plants[plantIndex])
         body.appendChild(formEdit)
         formEdit.addEventListener('click', (e) => {
@@ -183,13 +183,96 @@ ul.addEventListener('click', (e) => {
 
 // charachters filter
 
-nameFilter.addEventListener('input',(e)=>{
+nameFilter.addEventListener('input', (e) => {
+    let isFound = false
     ul.innerHTML = ``
     plants.forEach(plant => {
-        if(plant.name.includes(nameFilter.value.trim())){
-            createLi(plant,ul)
+        if (plant.name.toLowerCase().startsWith(nameFilter.value.trim().toLowerCase())) {
+            createLi(plant, ul)
+            isFound = true
         }
+
     })
+    if (!isFound) {
+
+        ul.innerHTML = `<span class="col-span-full w-full text-center text-gray-500 text-lg font-bold py-10">
+                        Aucune plante trouvée
+                    </span>`
+    }
+})
+
+//
+
+expositionFilter.addEventListener('input', (e) => {
+    ul.innerHTML = ``
+    switch (expositionFilter.value) {
+        case "Plein soleil":
+            plants.forEach(plant => {
+                if (plant.exposition == "Plein soleil") {
+                    createLi(plant, ul)
+                }
+            })
+            break
+        case "Mi-ombre":
+            plants.forEach(plant => {
+                if (plant.exposition == "Mi-ombre") {
+                    createLi(plant, ul)
+                }
+            })
+            break
+        case "Ombre":
+            plants.forEach(plant => {
+                if (plant.exposition == "Ombre") {
+                    createLi(plant, ul)
+                }
+            })
+            break
+        case "Lumière indirecte":
+            plants.forEach(plant => {
+                if (plant.exposition == "Lumière indirecte") {
+                    createLi(plant, ul)
+                }
+            })
+            break
+    }
+})
+
+otherFilters.addEventListener('input', (e) => {
+    sortedProducts = plants
+    ul.innerHTML = ``
+
+    switch (otherFilters.value) {
+        case "A-Z":
+            sortedProducts.sort((a, b) => a.name.localeCompare(b.name));
+            sortedProducts.forEach((plant) => {
+                createLi(plant, ul)
+            })
+            break
+        case "Z-A":
+            sortedProducts.sort((a, b) => b.name.localeCompare(a.name));
+            sortedProducts.forEach((plant) => {
+                createLi(plant, ul)
+            })
+            break
+        case "croissant":
+            sortedProducts.sort((a, b) => (a.price - b.price))
+            sortedProducts.forEach((plant) => {
+                createLi(plant, ul)
+            })
+            break
+        case "decroissant":
+            sortedProducts.sort((a, b) => (b.price - a.price))
+            sortedProducts.forEach((plant) => {
+                createLi(plant, ul)
+            })
+            break
+        case "quantity-stock":
+            sortedProducts.sort((a, b) => (b.quantity - a.quantity))
+            sortedProducts.forEach((plant) => {
+                createLi(plant, ul)
+            })
+            break
+    }
 })
 
 

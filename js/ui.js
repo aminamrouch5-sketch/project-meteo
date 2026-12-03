@@ -31,7 +31,7 @@ function createLi(element, ul) {
     ul.appendChild(li)
     if (element.quantity > 5) {
         document.querySelector(`#${element.id}`).classList.add('hidden')
-        console.log("what")
+        
     }
 
 }
