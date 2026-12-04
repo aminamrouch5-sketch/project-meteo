@@ -37,17 +37,27 @@ async function GetWeather(res) {
         if (!response.ok) {
             throw new Error(`Error HTTP : ${response.status}`)
         }
-        
+
         const data = await response.json()
         console.log(data.current)
         return data.current
     } catch {
-            console.log("Inspected Error ...")
+        console.log("Inspected Error ...")
     }
 
 }
 
 
-
-export { GetData, getgeoCode, GetWeather }
+async function getPlantInfo(scientificName) {
+    const url = `https://fr.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(scientificName)}`
+    try {
+        const res = await fetch(url)
+        if (!res.ok) throw new Error("Aucune information trouvée")
+        const data = await res.json()
+        return { title: data.title, text: data.extract, image: data.thumbnail.source }
+    } catch {
+        return "INSPECTED ERROR"
+    }
+}
+export { GetData, getgeoCode, GetWeather, getPlantInfo }
 

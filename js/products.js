@@ -1,4 +1,4 @@
-import { GetData } from "./api.js";
+import { GetData, getPlantInfo } from "./api.js";
 const url = './data/plants.json'
 const plants = JSON.parse(localStorage.getItem("plants")) || await GetData(url)
 import { createLi, EditForm } from "./ui.js";
@@ -297,4 +297,27 @@ otherFilters.addEventListener('input', (e) => {
     }
 })
 
+ul.addEventListener('click', async (e) => {
+    const dialoguePlant = document.getElementById('plantDetail')
+    let image = e.target.closest("img")
+    if (!image) return
+    let clickedList = e.target.closest('li')
+    const scienName = clickedList.querySelector('p').textContent
+    const plantDetails = await getPlantInfo(scienName)
+    dialoguePlant.innerHTML = `
+    <img src="${plantDetails.image}" alt="Nom de la plante" class="h-48 w-full object-cover bg-[#d9f0c4]">
+
+        <div class="p-6">
+            <h2 class="font-extrabold text-xl mb-2">${plantDetails.title}</h2>
+            <p class="text-gray-600 text-sm mb-6">
+                ${plantDetails.text}
+            </p>
+
+            <form method="dialog">
+                <button class="w-full bg-[#123a27] text-white py-2 rounded-md font-bold">Fermer</button>
+            </form>
+        </div>`
+        dialoguePlant.showModal()
+})
+console.log(await getPlantInfo("Menthe Poivrée"))
 
