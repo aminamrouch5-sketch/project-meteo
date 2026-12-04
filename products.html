@@ -15,11 +15,12 @@
 <body class="min-h-screen w-full md:flex">
     <header
         class="font-[Manrope] w-full bg-[#123a27] px-4 py-3 flex flex-row items-center justify-between gap-4 md:w-56 md:min-h-screen md:flex-col md:items-start md:justify-start">
-        <span class="font-extrabold text-2xl text-white">⚘ FloraDesk</span>
-        <ul class="flex flex-row items-center gap-2.5 text-[#123a27] md:w-full md:flex-col md:items-stretch">
-            <li class="text-white px-4 py-2 rounded font-extrabold text-center"><a href="./index.html">Dashboard<a />
+        <span class="whitespace-nowrap text-[1.5rem] font-extrabold text-2xl text-white">⚘ FloraDesk</span>
+        <ul
+            class="text-[0.8rem] flex flex-row items-center gap-2.5 text-[#123a27] md:w-full md:flex-col md:items-stretch">
+            <li class="bg-[#d9f0c4] px-4 py-2 rounded font-extrabold text-center"><a href="./index.html">Dashboard<a />
             </li>
-            <li class="bg-[#d9f0c4] px-4 py-2 rounded font-extrabold text-center"><a href="./products.html">Produits</a>
+            <li class="text-white px-4 py-2 rounded font-extrabold text-center"><a href="./products.html">Produits</a>
             </li>
         </ul>
     </header>
@@ -31,17 +32,20 @@
             <div class="flex flex-col gap-4 px-3 md:grid grid-cols-4">
                 <div class="flex flex-col gap-2">
                     <label class="text-sm font-bold md:text-lg"> Nom</label>
-                    <input id="nom" class="text-sm border border-[#8ebdbf] rounded-md py-1 px-2 focus:outline-none md:py-2">
+                    <input id="nom"
+                        class="text-sm border border-[#8ebdbf] rounded-md py-1 px-2 focus:outline-none md:py-2">
                     <span id="nom-error" class="text-red-500 text-xs hidden"> Le nom est obligatoire.</span>
                 </div>
                 <div class="flex flex-col gap-2">
                     <label class="text-sm font-bold md:text-lg"> Nom scientifique</label>
-                    <input id="nom-sc" class="text-sm border border-[#8ebdbf] rounded-md py-1 px-2 focus:outline-none md:py-2">
+                    <input id="nom-sc"
+                        class="text-sm border border-[#8ebdbf] rounded-md py-1 px-2 focus:outline-none md:py-2">
                     <span id="error-sc" class="text-red-500 text-xs hidden">Error</span>
                 </div>
                 <div class="flex flex-col gap-2 ">
                     <label class="text-sm font-bold md:text-lg">Categorie</label>
-                    <select id="category-sel" class="text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none md:py-3">
+                    <select id="category-sel"
+                        class="text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none md:py-3">
                         <option selected disabled> Choioser la Categorie</option>
                         <option>Plante d'intérieur</option>
                         <option>Aromatique</option>
@@ -54,7 +58,8 @@
                 </div>
                 <div class="flex flex-col gap-2">
                     <label class="text-sm font-bold md:text-lg">Exposition</label>
-                    <select id="exp-sel" class="text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none md:py-3">
+                    <select id="exp-sel"
+                        class="text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none md:py-3">
                         <option selected disabled> Choioser l'Exposition</option>
                         <option>Plein soleil</option>
                         <option>Mi-ombre</option>
@@ -66,7 +71,8 @@
                 <!-- AJOUT : Arrosage (watering) -->
                 <div class="flex flex-col gap-2">
                     <label class="text-sm font-bold md:text-lg">Arrosage</label>
-                    <select id="arr-sel" class="text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none md:py-3">
+                    <select id="arr-sel"
+                        class="text-sm border border-[#8ebdbf] rounded-md py-2 px-2 focus:outline-none md:py-3">
                         <option selected disabled> Choisir l'Arrosage</option>
                         <option value="Faible">Faible</option>
                         <option value="Modéré">Modéré</option>
@@ -76,17 +82,20 @@
                 </div>
                 <div class="flex flex-col gap-2">
                     <label class="text-sm font-bold md:text-lg">Quantite</label>
-                    <input id="quantity-inp" class="text-sm border border-[#8ebdbf] rounded-md py-1 px-2 focus:outline-none md:py-2">
+                    <input id="quantity-inp"
+                        class="text-sm border border-[#8ebdbf] rounded-md py-1 px-2 focus:outline-none md:py-2">
                     <span id="quan-error" class="text-red-500 text-xs hidden"> Error</span>
                 </div>
                 <div class="flex flex-col gap-2">
                     <label class="text-sm font-bold md:text-lg">Prix Unitaire (DH)</label>
-                    <input id="prix-inp" class="text-sm border border-[#8ebdbf] rounded-md py-1 px-2 focus:outline-none md:py-2">
+                    <input id="prix-inp"
+                        class="text-sm border border-[#8ebdbf] rounded-md py-1 px-2 focus:outline-none md:py-2">
                     <span id="prix-error" class="text-red-500 text-xs hidden"> Error</span>
                 </div>
                 <div class="flex flex-col gap-2">
                     <label class="text-sm font-bold md:text-lg">Image URL (Optionel)</label>
-                    <input id="img-inp" class="text-sm border border-[#8ebdbf] rounded-md py-1 px-2 focus:outline-none md:py-2">
+                    <input id="img-inp"
+                        class="text-sm border border-[#8ebdbf] rounded-md py-1 px-2 focus:outline-none md:py-2">
                     <span class="text-red-500 text-xs hidden"> Error</span>
                 </div>
                 <button class="w-full bg-[#123a27] py-2 rounded-md font-extrabold text-white md: mt-8 h-[50px] ">
@@ -117,17 +126,18 @@
         <ul id="list" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         </ul>
     </main>
-    <dialog id="deleteDialog" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-sm rounded-xl p-6 shadow-2xl text-center backdrop:bg-black/50">
+    <dialog id="deleteDialog"
+        class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-sm rounded-xl p-6 shadow-2xl text-center backdrop:bg-black/50">
 
-  <h2 class="font-bold text-lg mb-2">Supprimer la plante</h2>
-  <p class="text-gray-500 text-sm mb-6">Êtes-vous sûr de vouloir supprimer cette plante ?</p>
+        <h2 class="font-bold text-lg mb-2">Supprimer la plante</h2>
+        <p class="text-gray-500 text-sm mb-6">Êtes-vous sûr de vouloir supprimer cette plante ?</p>
 
-  <form method="dialog" class="flex gap-3">
-    <button id="annulerDel" class="flex-1 border border-gray-300 py-2 rounded-md font-bold">Annuler</button>
-    <button id="supprimerDel" class="flex-1 bg-red-500 text-white py-2 rounded-md font-bold">Supprimer</button>
-  </form>
+        <form method="dialog" class="flex gap-3">
+            <button id="annulerDel" class="flex-1 border border-gray-300 py-2 rounded-md font-bold">Annuler</button>
+            <button id="supprimerDel" class="flex-1 bg-red-500 text-white py-2 rounded-md font-bold">Supprimer</button>
+        </form>
 
-</dialog>
+    </dialog>
 </body>
 <script src="./js/products.js" type="module"></script>
 
