@@ -182,4 +182,4 @@ meteo-project/
 
 ## 👤 Auteur
 
-**[Amine Amrouch]** — Apprenant YouCode, promotion 2026-2027.
+**Amine Amrouch** — Apprenant YouCode, promotion 2026-2027.
