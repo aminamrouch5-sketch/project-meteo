@@ -175,7 +175,7 @@ meteo-project/
 ## 🔗 Liens
 
 
-- 📋 Tableau Jira : <https://aminamrouch5.atlassian.net/jira/software/projects/PM>
+- 📋 Tableau Jira : <https://aminamrouch5.atlassian.net/jira/software/projects/PM/boards/36?filter=&groupBy=none>
 - 🌐 Application déployée : `https://project-meteo-lt9ozi1at-hhhh-4cbb.vercel.app`
 
 ---
