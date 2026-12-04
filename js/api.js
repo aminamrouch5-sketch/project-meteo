@@ -31,19 +31,23 @@ async function getgeoCode(city) {
     }
 }
 async function GetWeather(res) {
-    const weatherURL = `https://api.open-meteo.com/v1/forecast?latitude=${res.latitude}&longitude=${res.longitude}
-&current=temperature_2m,wind_speed_10m,precipitation`
+    const weatherURL = `https://api.open-meteo.com/v1/forecast?latitude=${res.latitude}&longitude=${res.longitude}&current=temperature_2m,wind_speed_10m,precipitation,precipitation_probability`
     try {
         const response = await fetch(weatherURL)
         if (!response.ok) {
             throw new Error(`Error HTTP : ${response.status}`)
         }
+        
         const data = await response.json()
+        console.log(data.current)
         return data.current
     } catch {
             console.log("Inspected Error ...")
     }
+
 }
+
+
 
 export { GetData, getgeoCode, GetWeather }
 
